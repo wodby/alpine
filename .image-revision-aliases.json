@@ -4,7 +4,7 @@
   "versions": [
     {
       "version": {
-        "env": "ALPINE324"
+        "env": "ALPINE325"
       },
       "variants": [
         {
@@ -25,6 +25,19 @@
     },
     {
       "version": {
+        "env": "ALPINE324"
+      },
+      "variants": [
+        {
+          "short": [
+            "{minor}"
+          ],
+          "full": "{version}"
+        }
+      ]
+    },
+    {
+      "version": {
         "env": "ALPINE323"
       },
       "variants": [
@@ -39,19 +52,6 @@
     {
       "version": {
         "env": "ALPINE322"
-      },
-      "variants": [
-        {
-          "short": [
-            "{minor}"
-          ],
-          "full": "{version}"
-        }
-      ]
-    },
-    {
-      "version": {
-        "env": "ALPINE321"
       },
       "variants": [
         {
