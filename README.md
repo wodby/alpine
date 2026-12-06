@@ -27,11 +27,11 @@ About images:
 
 Supported tags and respective `Dockerfile` links:
 
-* `3.24`, `3`, `latest` [_(Dockerfile)_]
+* `3.25`, `3`, `latest` [_(Dockerfile)_]
+* `3.24` [_(Dockerfile)_]
 * `3.23` [_(Dockerfile)_]
 * `3.22` [_(Dockerfile)_]
-* `3.21` [_(Dockerfile)_]
-* `3.24-dev`, `3-dev`, `dev` [_(Dockerfile)_]
+* `3.25-dev`, `3-dev`, `dev` [_(Dockerfile)_]
 
 All images built for `linux/amd64` and `linux/arm64`
 

@@ -22,10 +22,10 @@ concurrency:
 env:
   GRYPE_DB_CACHE_DIR: ${{ github.workspace }}/.image-security-tools/db
   CI_BUILD_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+  ALPINE325: '3.25.0'
   ALPINE324: '3.24.4'
   ALPINE323: '3.23.8'
   ALPINE322: '3.22.8'
-  ALPINE321: '3.21.10'
 
 jobs:
   setup:
@@ -38,11 +38,11 @@ jobs:
         run: |
           cat << 'EOF' > versions.json
           [
-            {"version": "${{ env.ALPINE324 }}", "latest": "1", "latest_major": "1", "dev": ""},
+            {"version": "${{ env.ALPINE325 }}", "latest": "1", "latest_major": "1", "dev": ""},
+            {"version": "${{ env.ALPINE324 }}", "latest": "", "latest_major": "", "dev": ""},
             {"version": "${{ env.ALPINE323 }}", "latest": "", "latest_major": "", "dev": ""},
             {"version": "${{ env.ALPINE322 }}", "latest": "", "latest_major": "", "dev": ""},
-            {"version": "${{ env.ALPINE321 }}", "latest": "", "latest_major": "", "dev": ""},
-            {"version": "${{ env.ALPINE324 }}", "latest": "1", "latest_major": "1", "dev": "1"}
+            {"version": "${{ env.ALPINE325 }}", "latest": "1", "latest_major": "1", "dev": "1"}
           ]
           EOF
           echo "alpine-versions=$(jq -c . versions.json)" >> $GITHUB_OUTPUT
