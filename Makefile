@@ -21,6 +21,9 @@ ifneq ($(ALPINE_DEV),)
     NAME := $(NAME)-dev
 endif
 
+# Reviewed user and group IDs for this version and variant; see tests/accounts.sh.
+ACCOUNTS_FILE = tests/accounts/$(ALPINE_VER_MINOR)$(if $(ALPINE_DEV),-dev).txt
+
 IMAGETOOLS_TAG ?= $(TAG)
 
 # Isolate architecture staging tags across daily builds and release workflows.
@@ -32,7 +35,7 @@ ifneq ($(ARCH),)
 	override TAG := $(TAG)-$(ARCH)
 endif
 
-.PHONY: build buildx-build buildx-push test push shell run start stop logs clean release
+.PHONY: build buildx-build buildx-push test accounts-snapshot push shell run start stop logs clean release
 
 # Resolve the same pinned base image for every local and CI build target.
 include base-images.mk
@@ -70,7 +73,11 @@ buildx-imagetools-create:
 .PHONY: buildx-imagetools-create
 
 test:
+	IMAGE=$(REPO):$(TAG) ACCOUNTS_FILE=$(ACCOUNTS_FILE) ./tests/accounts.sh
 	IMAGE=$(REPO):$(TAG) ./test.sh
+
+accounts-snapshot:
+	IMAGE=$(REPO):$(TAG) ACCOUNTS_FILE=$(ACCOUNTS_FILE) UPDATE_ACCOUNTS=1 ./tests/accounts.sh
 
 push:
 	docker push $(REPO):$(TAG)

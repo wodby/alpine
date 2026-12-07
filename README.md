@@ -77,6 +77,19 @@ When adding a supported base version or variant, add its image index digest to
 `base-images.mk`. For a custom build, override `BASE_IMAGE` with a complete
 `repository:tag@sha256:...` reference.
 
+## User and group IDs
+
+Images built on this base create their own system users, such as `nginx`, with
+the first free IDs, and existing volumes stay owned by those IDs. The base image
+keeps its own accounts fixed so those IDs do not change between rebuilds:
+busybox's `klogd` account, added in busybox 1.37.0-r21, uses uid and gid 990.
+
+`make test` compares the image's users and groups with the snapshot for its
+version and variant in `tests/accounts`, and fails on any difference. When a
+change is intended, update the snapshot with `make accounts-snapshot
+ALPINE_VER=<version> [ALPINE_DEV=1]` and explain the change in the pull
+request. A new supported version or variant needs its own snapshot.
+
 ## Security updates
 
 The supported images are rebuilt and tested daily to pick up Alpine package fixes.

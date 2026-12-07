@@ -1,0 +1,54 @@
+group abuild 300
+group adm 4
+group audio 18
+group bin 1
+group cdrom 19
+group cron 16
+group daemon 2
+group dialout 20
+group disk 6
+group floppy 11
+group ftp 21
+group games 35
+group input 23
+group klogd 990
+group kmem 9
+group kvm 34
+group lp 7
+group mail 12
+group netdev 28
+group news 13
+group nobody 65534
+group nogroup 65533
+group ntp 123
+group ping 999
+group root 0
+group shadow 42
+group sshd 22
+group sys 3
+group tape 26
+group tty 5
+group users 100
+group utmp 406
+group uucp 14
+group video 27
+group wheel 10
+group www-data 82
+user bin 1 1
+user cron 16 16
+user daemon 2 2
+user ftp 21 21
+user games 35 35
+user guest 405 100
+user halt 7 0
+user klogd 990 990
+user lp 4 7
+user mail 8 12
+user news 9 13
+user nobody 65534 65534
+user ntp 123 123
+user root 0 0
+user shutdown 6 0
+user sshd 22 22
+user sync 5 0
+user uucp 10 14
