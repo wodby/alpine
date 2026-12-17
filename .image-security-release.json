@@ -1,101 +1,249 @@
 {
   "schema": 1,
-  "release": "r24",
-  "baseline": "r23",
-  "source_commit": "485700c27c97a8f99ae59c91831a6b724c409bf7",
+  "release": "r25",
+  "baseline": "r24",
+  "source_commit": "a277fd4ee39388515fafd937fc3005c42ba97526",
   "targets": [
     {
       "tag": "3.25",
       "version": "3.25.0",
       "arch": "amd64",
-      "baseline_image": "wodby/alpine@sha256:fe17ccf9ddeb7941ee777d8793f04e99ef5f0eeed8ee1184745868691ec8e06b",
-      "candidate_image": "wodby/alpine@sha256:ef218a21bd5f115c67b0e41e2f763e4df0cccc20a3f040c9546c4b3e2a98901b"
+      "baseline_image": "wodby/alpine@sha256:db778036cd7625a23acff4c61a3d26c3578ef3f647d511af8404d098e6c1feb0",
+      "candidate_image": "wodby/alpine@sha256:8847f00cea058a188627ec3ac135066c4d1c06cba4b1334560d5ce3ba9dab3cc"
     },
     {
       "tag": "3.25",
       "version": "3.25.0",
       "arch": "arm64",
-      "baseline_image": "wodby/alpine@sha256:b186d2ba5db9bc6208a4a647a56a22c1d6dfb94c59b1b23585bee511786b54d1",
-      "candidate_image": "wodby/alpine@sha256:72db57cedc2b849c402a02a5c81a1a940943408bfc9cb020949de30ce70ee9ca"
+      "baseline_image": "wodby/alpine@sha256:d8aa0e2f78d0ab40ec8ebe62e88b74c521f0143d76d911ae7239f615a1f950a2",
+      "candidate_image": "wodby/alpine@sha256:51e284c049f208382afa12948d8cb9ae28de337c209e03bed8c1a043527ac1e4"
     },
     {
       "tag": "3.25-dev",
       "version": "3.25.0",
       "arch": "amd64",
-      "baseline_image": "wodby/alpine@sha256:e2cb3134c012e8f5cc4a55e5531aab3b5b6b12e76617f4cfe53b929bb9eb503b",
-      "candidate_image": "wodby/alpine@sha256:b856c8352a503d06c86a3003dad141fe9d563c2296702ef780f2aa5eba662ae3"
+      "baseline_image": "wodby/alpine@sha256:42193b790ba88aeb64cdda858a27ba1d575544c70e83e11c0108547b81dc48aa",
+      "candidate_image": "wodby/alpine@sha256:46cb6fec9a4c1d8d5ff75bc1b4b181cd9021bb7bb92bef81e3fdf532cbaded3f"
     },
     {
       "tag": "3.25-dev",
       "version": "3.25.0",
       "arch": "arm64",
-      "baseline_image": "wodby/alpine@sha256:b92e505c3000b6398fd7e8cd07efb47dfbcdcf091ec7b1279c1937b71c0eda86",
-      "candidate_image": "wodby/alpine@sha256:e8e77d0f16379fa646dabdd43921efceb186aedfac07d7daa696582b2614ed44"
+      "baseline_image": "wodby/alpine@sha256:0d583ae1a6704ad68722a623dc00082db10b03e4033b76d7a4f87b4a5095db21",
+      "candidate_image": "wodby/alpine@sha256:1d65952468728f1c3e223c7c647a606de7a153c21b0ec5e6d827481192284f1c"
     },
     {
       "tag": "3.24",
       "version": "3.24.4",
       "arch": "amd64",
-      "baseline_image": "wodby/alpine@sha256:78f6a4bc2c3ea30298b17a797b08a42f5ce861023d4328f32d606cd03a02e354",
-      "candidate_image": "wodby/alpine@sha256:678fd5212f7f84399fb9fc72e8bde62a1f65638ae6dd0130030708efeca03221"
+      "baseline_image": "wodby/alpine@sha256:693aab249a3c1094e70f3f8df64d9ee1ad3cc885d44e880df492499ef9417f35",
+      "candidate_image": "wodby/alpine@sha256:99f66ea90a4322afddbdceeb49b186ca3d3288ab7bf27e19b951d2f1e919d70b"
     },
     {
       "tag": "3.24",
       "version": "3.24.4",
       "arch": "arm64",
-      "baseline_image": "wodby/alpine@sha256:6d128ce5b088b95150e26e8cd46402498c5c9b9a527b14e6fbdec133e5533de6",
-      "candidate_image": "wodby/alpine@sha256:896fb24665ce8f59ef190d03dad89273c067b3d826f4100b034c96d16938a771"
+      "baseline_image": "wodby/alpine@sha256:e1202afede93b35df839842a7c0660a1b756f3f8725c6221a66110b6f15bcace",
+      "candidate_image": "wodby/alpine@sha256:915c5c147e3e7c0f6d6ce307aa33ca279ef7bffc034b216d85f8d80d4680f019"
     },
     {
       "tag": "3.23",
       "version": "3.23.8",
       "arch": "amd64",
-      "baseline_image": "wodby/alpine@sha256:3cb7b2ec87310a36adc9865445e871716510382ca45eed889b4c8710762b5a14",
-      "candidate_image": "wodby/alpine@sha256:2248c4253b190e9402eea04234edb07ec439d91d45906e3cc2b4812e176f8cc5"
+      "baseline_image": "wodby/alpine@sha256:a8ef9f1c55a79ff5d085a1c20d9483703da0a62d4bb8e2524e90879656ee23ea",
+      "candidate_image": "wodby/alpine@sha256:4983df2100e47e4f6e05c6aedc24c740d5f6c0ac2e742b99e528131b2513df82"
     },
     {
       "tag": "3.23",
       "version": "3.23.8",
       "arch": "arm64",
-      "baseline_image": "wodby/alpine@sha256:119eff003a5dcbef922ff95e71bbbae48ced0dab40ab8dea1e52b64d5302729a",
-      "candidate_image": "wodby/alpine@sha256:63d79ef914f02d41d69b063631a88ec9a1977a23a9ec318da2936df64a9a0487"
+      "baseline_image": "wodby/alpine@sha256:9ea41956f352964ca1233dca075dc93d00850af40273272655d714c4cab41a1f",
+      "candidate_image": "wodby/alpine@sha256:2aade8f35bfc57a5bbc3ef563c70c4f689218232d0eeef8842223a3931a69dff"
     },
     {
       "tag": "3.22",
       "version": "3.22.8",
       "arch": "amd64",
-      "baseline_image": "wodby/alpine@sha256:9a8b0cd534ded0fd64a1f5af69083dd82f9c8c8d68634d97eee5a1bff2784018",
-      "candidate_image": "wodby/alpine@sha256:726606666c6a55a2b7ef8fb7918efa0ec6de359177607f740e88304b733459d9"
+      "baseline_image": "wodby/alpine@sha256:2eee2ee48154a22eae35aa11ce780997a2efd361e5dba0b20c80f3b93779ef60",
+      "candidate_image": "wodby/alpine@sha256:95febbdfa0ae173dd2c786476496be482dcfb536d64253c27a57313bc20a6af6"
     },
     {
       "tag": "3.22",
       "version": "3.22.8",
       "arch": "arm64",
-      "baseline_image": "wodby/alpine@sha256:6e4965a51d0023685ab9c44597388ae6f1320c3f42a52840157437657d2719cb",
-      "candidate_image": "wodby/alpine@sha256:f0cdeaadc00d879f323b717bbb9b8e502392c054564ff869cc2beb46acdb01a7"
+      "baseline_image": "wodby/alpine@sha256:42a548db8c9f16ccd792309194dae78ef19b1e0988296fbee94f6eac56beba00",
+      "candidate_image": "wodby/alpine@sha256:ddf577f4d065bfc83fcf807633c17bdc602d5b07792aaa4b1d3236f157d57ac7"
     }
   ],
   "fixes": [
     {
-      "package": "python3",
-      "from": "3.14.10-r1",
-      "to": "3.14.11-r0",
+      "package": "curl",
+      "from": "8.23.0-r0",
+      "to": "8.24.0-r0",
       "cves": [
-        "CVE-2026-119170"
+        "CVE-2026-111480",
+        "CVE-2026-111481",
+        "CVE-2026-111484",
+        "CVE-2026-111878",
+        "CVE-2026-111950",
+        "CVE-2026-111951",
+        "CVE-2026-111952",
+        "CVE-2026-111954",
+        "CVE-2026-124333",
+        "CVE-2026-124334",
+        "CVE-2026-125700",
+        "CVE-2026-125701"
+      ],
+      "tag": "3.25",
+      "arch": "amd64"
+    },
+    {
+      "package": "libcurl",
+      "from": "8.23.0-r0",
+      "to": "8.24.0-r0",
+      "cves": [
+        "CVE-2026-111480",
+        "CVE-2026-111481",
+        "CVE-2026-111484",
+        "CVE-2026-111878",
+        "CVE-2026-111950",
+        "CVE-2026-111951",
+        "CVE-2026-111952",
+        "CVE-2026-111954",
+        "CVE-2026-124333",
+        "CVE-2026-124334",
+        "CVE-2026-125700",
+        "CVE-2026-125701"
+      ],
+      "tag": "3.25",
+      "arch": "amd64"
+    },
+    {
+      "package": "curl",
+      "from": "8.23.0-r0",
+      "to": "8.24.0-r0",
+      "cves": [
+        "CVE-2026-111480",
+        "CVE-2026-111481",
+        "CVE-2026-111484",
+        "CVE-2026-111878",
+        "CVE-2026-111950",
+        "CVE-2026-111951",
+        "CVE-2026-111952",
+        "CVE-2026-111954",
+        "CVE-2026-124333",
+        "CVE-2026-124334",
+        "CVE-2026-125700",
+        "CVE-2026-125701"
+      ],
+      "tag": "3.25",
+      "arch": "arm64"
+    },
+    {
+      "package": "libcurl",
+      "from": "8.23.0-r0",
+      "to": "8.24.0-r0",
+      "cves": [
+        "CVE-2026-111480",
+        "CVE-2026-111481",
+        "CVE-2026-111484",
+        "CVE-2026-111878",
+        "CVE-2026-111950",
+        "CVE-2026-111951",
+        "CVE-2026-111952",
+        "CVE-2026-111954",
+        "CVE-2026-124333",
+        "CVE-2026-124334",
+        "CVE-2026-125700",
+        "CVE-2026-125701"
+      ],
+      "tag": "3.25",
+      "arch": "arm64"
+    },
+    {
+      "package": "curl",
+      "from": "8.23.0-r0",
+      "to": "8.24.0-r0",
+      "cves": [
+        "CVE-2026-111480",
+        "CVE-2026-111481",
+        "CVE-2026-111484",
+        "CVE-2026-111878",
+        "CVE-2026-111950",
+        "CVE-2026-111951",
+        "CVE-2026-111952",
+        "CVE-2026-111954",
+        "CVE-2026-124333",
+        "CVE-2026-124334",
+        "CVE-2026-125700",
+        "CVE-2026-125701"
       ],
       "tag": "3.25-dev",
       "arch": "amd64"
     },
     {
-      "package": "python3",
-      "from": "3.14.10-r1",
-      "to": "3.14.11-r0",
+      "package": "libcurl",
+      "from": "8.23.0-r0",
+      "to": "8.24.0-r0",
       "cves": [
-        "CVE-2026-119170"
+        "CVE-2026-111480",
+        "CVE-2026-111481",
+        "CVE-2026-111484",
+        "CVE-2026-111878",
+        "CVE-2026-111950",
+        "CVE-2026-111951",
+        "CVE-2026-111952",
+        "CVE-2026-111954",
+        "CVE-2026-124333",
+        "CVE-2026-124334",
+        "CVE-2026-125700",
+        "CVE-2026-125701"
+      ],
+      "tag": "3.25-dev",
+      "arch": "amd64"
+    },
+    {
+      "package": "curl",
+      "from": "8.23.0-r0",
+      "to": "8.24.0-r0",
+      "cves": [
+        "CVE-2026-111480",
+        "CVE-2026-111481",
+        "CVE-2026-111484",
+        "CVE-2026-111878",
+        "CVE-2026-111950",
+        "CVE-2026-111951",
+        "CVE-2026-111952",
+        "CVE-2026-111954",
+        "CVE-2026-124333",
+        "CVE-2026-124334",
+        "CVE-2026-125700",
+        "CVE-2026-125701"
+      ],
+      "tag": "3.25-dev",
+      "arch": "arm64"
+    },
+    {
+      "package": "libcurl",
+      "from": "8.23.0-r0",
+      "to": "8.24.0-r0",
+      "cves": [
+        "CVE-2026-111480",
+        "CVE-2026-111481",
+        "CVE-2026-111484",
+        "CVE-2026-111878",
+        "CVE-2026-111950",
+        "CVE-2026-111951",
+        "CVE-2026-111952",
+        "CVE-2026-111954",
+        "CVE-2026-124333",
+        "CVE-2026-124334",
+        "CVE-2026-125700",
+        "CVE-2026-125701"
       ],
       "tag": "3.25-dev",
       "arch": "arm64"
     }
   ],
-  "notes": "Alpine package security updates\n\n- Alpine 3.25-dev (amd64, arm64): python3 3.14.10-r1 -> 3.14.11-r0; fixes CVE-2026-119170"
+  "notes": "Alpine package security updates\n\n- Alpine 3.25 (amd64, arm64): curl 8.23.0-r0 -> 8.24.0-r0; fixes CVE-2026-111480, CVE-2026-111481, CVE-2026-111484, CVE-2026-111878, CVE-2026-111950, CVE-2026-111951, CVE-2026-111952, CVE-2026-111954, CVE-2026-124333, CVE-2026-124334, CVE-2026-125700, CVE-2026-125701\n- Alpine 3.25 (amd64, arm64): libcurl 8.23.0-r0 -> 8.24.0-r0; fixes CVE-2026-111480, CVE-2026-111481, CVE-2026-111484, CVE-2026-111878, CVE-2026-111950, CVE-2026-111951, CVE-2026-111952, CVE-2026-111954, CVE-2026-124333, CVE-2026-124334, CVE-2026-125700, CVE-2026-125701\n- Alpine 3.25-dev (amd64, arm64): curl 8.23.0-r0 -> 8.24.0-r0; fixes CVE-2026-111480, CVE-2026-111481, CVE-2026-111484, CVE-2026-111878, CVE-2026-111950, CVE-2026-111951, CVE-2026-111952, CVE-2026-111954, CVE-2026-124333, CVE-2026-124334, CVE-2026-125700, CVE-2026-125701\n- Alpine 3.25-dev (amd64, arm64): libcurl 8.23.0-r0 -> 8.24.0-r0; fixes CVE-2026-111480, CVE-2026-111481, CVE-2026-111484, CVE-2026-111878, CVE-2026-111950, CVE-2026-111951, CVE-2026-111952, CVE-2026-111954, CVE-2026-124333, CVE-2026-124334, CVE-2026-125700, CVE-2026-125701"
 }
