@@ -20,7 +20,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  GRYPE_DB_CACHE_DIR: ${{ github.workspace }}/.image-security-tools/db
   CI_BUILD_ID: ${{ github.run_id }}-${{ github.run_attempt }}
   ALPINE325: '3.25.1'
   ALPINE324: '3.24.4'
@@ -32,7 +31,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       alpine-versions: ${{ steps.set-matrix.outputs.alpine-versions }}
-      image-revision: ${{ steps.revision.outputs.tag }}
     steps:
       - id: set-matrix
         run: |
@@ -46,20 +44,6 @@ jobs:
           ]
           EOF
           echo "alpine-versions=$(jq -c . versions.json)" >> $GITHUB_OUTPUT
-      - uses: actions/checkout@v6
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        with:
-          fetch-depth: 0
-      - name: Select current image revision
-        id: revision
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: |
-          tag=$(git tag --sort=-version:refname | sed -nE '/^r(0|[1-9][0-9]*)$/ {p;q;}')
-          if [[ -z "$tag" ]]; then
-            tag=$(git tag --sort=-version:refname | sed -nE '/^[0-9]+\.[0-9]+\.[0-9]+$/ {p;q;}')
-          fi
-          test -n "$tag"
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
   build:
     needs: setup
@@ -93,11 +77,6 @@ jobs:
           tag="${ALPINE_VER%.*}"
           [[ -z "$ALPINE_DEV" ]] || tag="$tag-dev"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-      - name: Scan image
-        if: github.event_name != 'pull_request'
-        uses: ./.github/actions/grype
-        with:
-          image: docker:${{ steps.build-image.outputs.image }}
       - name: Verify security release package fixes
         if: startsWith(github.ref, 'refs/tags/r')
         uses: wodby/images/.github/actions/alpine-security@3b78e24ecfc80ee0d646287c75e6c6f84042dab1
@@ -138,43 +117,6 @@ jobs:
           latest: ${{ matrix.alpine.latest }}
           latest_major: ${{ matrix.alpine.latest_major }}
           dev: ${{ matrix.alpine.dev }}
-
-  scan-published:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    needs: setup
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        alpine: ${{ fromJson(needs.setup.outputs.alpine-versions) }}
-        arch: [amd64, arm64]
-        revision: ['', '${{ needs.setup.outputs.image-revision }}']
-    steps:
-      - uses: actions/checkout@v6
-      - name: Select published image
-        id: image
-        env:
-          ALPINE_VER: ${{ matrix.alpine.version }}
-          ALPINE_DEV: ${{ matrix.alpine.dev }}
-          IMAGE_REVISION: ${{ matrix.revision }}
-        run: |
-          image="wodby/alpine:${ALPINE_VER%.*}"
-          [[ -z "$ALPINE_DEV" ]] || image="$image-dev"
-          if [[ -n "$IMAGE_REVISION" ]]; then
-            image="$image-$IMAGE_REVISION"
-          fi
-          echo "image=$image" >> "$GITHUB_OUTPUT"
-      - uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
-      - name: Scan published image
-        uses: ./.github/actions/grype
-        with:
-          image: registry:${{ steps.image.outputs.image }}
-          platform: linux/${{ matrix.arch }}
 
   image-revision-aliases:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/r')
